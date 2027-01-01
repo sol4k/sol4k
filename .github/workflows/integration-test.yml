@@ -13,7 +13,10 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v6
         with:
-          java-version: 17
+          # JDK 8 is the Gradle toolchain; the last version listed (17) is the default and runs Gradle.
+          java-version: |
+            8
+            17
           distribution: 'temurin'
       - name: Build
         env:
