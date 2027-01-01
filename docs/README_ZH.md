@@ -270,7 +270,7 @@ val signature = connection.sendTransaction(transaction)
 
 为了在本地构建和运行 sol4k，请执行以下步骤：
 
-- 安装 JDK 11 或更高版本作为默认 JDK 版本（运行 `java --version` 应显示 11 或更高版本）。
+- 安装 JDK 17 或更高版本作为默认 JDK 版本（运行 `java --version` 应显示 17 或更高版本）。
 - 安装 JDK 8，但不要将其设置为默认版本。如果你使用的是 macOS，可以通过运行 `/usr/libexec/java_home -V`来查看 Java 8 是否在列表中。
 - 执行 `./gradlew publishToMavenLocal`.
 

@@ -1,9 +1,9 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.4.21'
-    id 'org.jetbrains.dokka' version '2.2.0'
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+    id 'org.jetbrains.dokka' version '2.3.1'
     id 'com.vanniktech.maven.publish' version '0.37.0'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.21'
-    id 'org.jlleitschuh.gradle.ktlint' version '14.2.0'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'
+    id 'org.jlleitschuh.gradle.ktlint' version '15.0.1'
 }
 
 group = 'org.sol4k'
@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
     implementation 'org.sol4k:tweetnacl:0.1.6'
     implementation 'org.sol4k:utilities:0.1.0'
 
@@ -30,13 +30,16 @@ test {
 compileKotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
-        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
-        apiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3
+        apiVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3
     }
 }
 
 kotlin {
     jvmToolchain(8)
+    // Keeps the published kotlin-stdlib dependency readable by consumers on older Kotlin compilers.
+    // Without this, the POM would depend on the stdlib of the Kotlin version used for the build.
+    coreLibrariesVersion = '2.3.21'
 }
 
 sourceSets {

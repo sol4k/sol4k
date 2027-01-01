@@ -56,7 +56,7 @@ The test account needs Devnet SOL and Devnet USDC.
 ## Toolchain note
 
 The library targets JVM 1.8 (`jvmToolchain(8)`), so a JDK 8 must be installed
-(but not the default). The Gradle build itself should run on JDK 11+. On macOS,
+(but not the default). The Gradle build itself should run on JDK 17+. On macOS,
 `/usr/libexec/java_home -V` lists installed JDKs.
 
 ## Architecture
