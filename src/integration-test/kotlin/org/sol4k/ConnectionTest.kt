@@ -18,6 +18,7 @@ import org.sol4k.instruction.TransferInstruction
 import java.math.BigInteger
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -186,7 +187,11 @@ internal class ConnectionTest {
         val simulation = connection.simulateTransaction(transaction)
 
         assertTrue("Simulation must produce an error") { simulation is TransactionSimulationError }
-        assertEquals("AccountNotFound", (simulation as TransactionSimulationError).error)
+        // The error for a non-existent fee payer depends on the version of the Solana node.
+        assertContains(
+            setOf("AccountNotFound", "InvalidAccountForFee"),
+            (simulation as TransactionSimulationError).error,
+        )
     }
 
     @Test

@@ -8,7 +8,7 @@ Sol4k는 Java 또는 다른 JVM 언어뿐만 아니라 Android에서도 사용�
 
 Gradle:
 ```groovy
-implementation 'org.sol4k:sol4k:0.9.0'
+implementation 'org.sol4k:sol4k:0.10.0'
 ```
 
 Maven:
@@ -16,7 +16,7 @@ Maven:
 <dependency>
     <groupId>org.sol4k</groupId>
     <artifactId>sol4k</artifactId>
-    <version>0.9.0</version>
+    <version>0.10.0</version>
 </dependency>
 ```
 
@@ -248,7 +248,7 @@ val signature = connection.sendTransaction(transaction)
 ## 개발 설정
 
 sol4k를 로컬에서 빌드하고 실행하려면 다음 단계를 수행하십시오:
-- 기본 JDK 버전으로 JDK 11 이상을 설치합니다(`java --version`을 실행하여 11 이상이 출력되는지 확인).
+- 기본 JDK 버전으로 JDK 17 이상을 설치합니다(`java --version`을 실행하여 17 이상이 출력되는지 확인).
 -  JDK 8을 설치하지만 기본값으로 선택하지 않습니다. macOS를 사용하는 경우 `/usr/libexec/java_home -V`를 실행하여 Java 8이 목록에 있는지 확인할 수 있습니다.
 -  `./gradlew publishToMavenLocal`을 실행합니다.
 

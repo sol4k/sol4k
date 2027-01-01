@@ -9,13 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Verify Gradle Binary
         uses: gradle/actions/wrapper-validation@v6
       - name: Setup Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
-          java-version: 17
+          # JDK 8 is the Gradle toolchain; the last version listed (17) is the default and runs Gradle.
+          java-version: |
+            8
+            17
           distribution: 'temurin'
       - name: Build and publish artifacts
         env:
